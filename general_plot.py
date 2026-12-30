@@ -3,13 +3,19 @@ import plotly.express as px
 from general_prep import metrics,get_grouped_data,funcs,groups
 def get_chart(df,group,metric,func):
     df=get_grouped_data(df,group,metric,func)
-
-    fig = px.line(df,x=group,y=metric,
-                  markers=True,
-                  hover_name='Game',
-                  hover_data={metric: True,group:True},
-                  title=metric,
-                  )
+    if group == "Genre":
+        fig = px.bar(df, x=group, y=metric,
+                     hover_name="Biggest: " + df['Game'].astype(str),
+                     hover_data={metric: True, group: True},
+                     title=metric,
+                     )
+    else:
+        fig = px.line(df, x=group, y=metric,
+                      markers=True,
+                      hover_name="Biggest: " + df['Game'].astype(str),
+                      hover_data={metric: True, group: True},
+                      title=metric,
+                      )
     if metric in ['TotalEarnings', 'OfflineEarnings']:
         fig.update_layout(yaxis_tickprefix='$', yaxis_tickformat=',')
     return fig
